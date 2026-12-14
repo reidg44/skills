@@ -178,7 +178,13 @@ comment. Done right, STATUS.md needs no second edit after step 4.
   staged, save the message to `.git/COMMIT_MSG_DRAFT`, and end the turn with a question-tool
   prompt to retry; on yes, run `git commit -F .git/COMMIT_MSG_DRAFT`. Every commit stays
   signed: a failed signature means stop and ask, whatever a project doc calls a fallback.
-- Then ask once, with the question tool, how far to land it, for example "Push <sha>, open
+- If the default branch's ruleset has a `pull_request` rule
+  (`gh api repos/<owner>/<repo>/rules/branches/<branch>`), don't ask: the user's approval on
+  the PR is the gate. Push, open the PR saying what you verified, turn on auto-merge
+  (`gh pr merge <n> --auto --merge`, safe here because the merge waits for that approval)
+  and the host's PR watcher if it has one, and end the turn with the PR link. Ask first only
+  when a step only the user can run must come before the merge (a production migration).
+- Otherwise ask once, with the question tool, how far to land it, for example "Push <sha>, open
   the PR, and merge when CI is green?". A yes covers every step it names: do them all, quote
   that approval when merging, watch the deploy if pushing deploys, and check the live health
   endpoint after. After a merge, delete the branch (`gh pr merge --delete-branch`).
