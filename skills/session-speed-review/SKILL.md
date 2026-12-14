@@ -133,6 +133,14 @@ Group by area, highest time saved first within each group: **CI workflows**, **T
 
 Lead with one line of totals, for example "14 suggestions; applying all would save about 95 minutes a week, 60 of them from suggestion 1."
 
+After the grouped list, show one table of every suggestion, sorted by time saved, largest first. This table is the full list, so the 5-per-group limit does not apply to it. Keep each suggestion's number from the grouped list. Columns:
+
+| # | Suggestion | What changes | Time saved | Risk |
+| --- | --- | --- | --- | --- |
+| 3 | Skip CI on docs-only changes | Add a path filter to the test workflow | 60 min/week | None |
+
+Keep "What changes" to one short phrase. Give time saved in minutes per week, and end the table with a total row.
+
 If there are no suggestions, say so in one line, show the measurement table, and stop.
 
 ## Step 4 of 5: Ask which to apply
@@ -154,7 +162,7 @@ If the user picks none, stop with the measurement table and no edits.
    - Re-time every local command that changed, one at a time, the same way the local-loop reviewer did.
    - Lint the workflow files if the project has a workflow linter, and run the project's validate, lint, and test commands once.
    - CI changes only prove themselves on a real run. Say which run will show the gain and what duration to expect.
-3. **Report.** Lead with the result, for example "Applied 9 of 14: commit hook 41 s → 6 s; CI expected 11 min → 4 min on the next push." Then:
+3. **Report.** Lead with the estimated time saved by the changes that were applied, in minutes per week, next to the total that was on offer, for example "Applied 9 of 14: about 70 minutes a week saved, of 95 possible." Add up the applied suggestions' estimates, and where a re-timed command gave a real before and after, use that number in place of the estimate. Say how much of the total is measured and how much is still an estimate waiting on a real CI run. Then:
    - **Applied:** each by number with before and after times, at most 5 per group, the rest summarized as a count.
    - **Not yet measured:** changes that need a real CI run to confirm.
    - **Skipped:** the numbers not picked, in one line.
