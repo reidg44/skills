@@ -46,6 +46,7 @@ when the code has moved on and the open tickets may have gone stale.
 | `update-deps` | Updates every dependency in every ecosystem the repo uses, plus GitHub Actions and Dependabot alerts. Each major update is kept only if tests, lint, and typecheck pass. |
 | `validate-docs` | Checks every doc in the repo against the real code and config, and fixes what's wrong or stale. |
 | `audit-agent-files` | Audits every agent instruction file that loads (AGENTS.md, CLAUDE.md, rules, nested, user-level, memory) against current best practices, lists numbered suggestions (delete, move to a skill or hook, fix stale lines, de-duplicate, tighten, add what's missing), and applies only the ones you pick. |
+| `session-speed-review` | Finds where the change loop waits: CI workflows, tests and checks, git hooks, local commands, the path to merge, and past agent sessions. Five parallel reviewers measure each area, then it lists numbered fixes ranked by minutes saved per week and applies only the ones you pick. |
 | `simplify` | Reviews code for reuse, quality, and efficiency with three parallel reviewers, then applies the worthwhile fixes. Works on the current diff or a whole codebase. |
 
 ### Writing and media
