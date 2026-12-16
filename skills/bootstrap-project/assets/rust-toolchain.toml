@@ -1,0 +1,6 @@
+# Pins the toolchain for everyone who builds with rustup, and makes sure the
+# formatter and linter are installed alongside it.
+
+[toolchain]
+channel    = "stable"
+components = ["clippy", "rustfmt"]

@@ -1,0 +1,27 @@
+# Standard Cargo.toml scaffold (binary application, not published).
+# Replace name/description/dependencies for the specific project; the lint
+# config below is the reusable boilerplate — keep it verbatim.
+
+[package]
+description = "TODO: one-line description of this project"
+edition     = "2024"
+name        = "TODO-project-name"
+publish     = false # application, not a crates.io package
+readme      = "README.md"
+version     = "0.1.0"
+
+[dependencies]
+# project deps go here; add them with `cargo add <crate>` so versions are current
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+# Groups get priority -1 so a single lint can be overridden below them.
+all      = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+
+[profile.release]
+codegen-units = 1
+lto           = "thin"
+strip         = true

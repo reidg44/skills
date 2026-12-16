@@ -41,7 +41,7 @@ when the code has moved on and the open tickets may have gone stale.
 
 | Skill | What it does |
 | --- | --- |
-| `bootstrap-project` | Sets up a new repo the standard way: git, uv, prek + betterleaks hooks, justfile, a `.gitignore` that excludes secrets, README, and AGENTS.md. |
+| `bootstrap-project` | Sets up a new repo the standard way: git, uv for Python or cargo for Rust, prek + betterleaks hooks, justfile, a `.gitignore` that excludes secrets, README, and AGENTS.md. |
 | `prek-setup` | Adds or migrates git hooks to prek with betterleaks for secret scanning. |
 | `update-deps` | Updates every dependency in every ecosystem the repo uses, plus GitHub Actions and Dependabot alerts. Each major update is kept only if tests, lint, and typecheck pass. |
 | `validate-docs` | Checks every doc in the repo against the real code and config, and fixes what's wrong or stale. |
